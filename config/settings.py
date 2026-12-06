@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import mimetypes
 import os
 import shutil
 import tempfile
@@ -23,6 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+# Vercel's servers don't know .webp images; tell Python their type.
+mimetypes.add_type("image/webp", ".webp")
+
 # Vercel sets VERCEL=1 on its servers; we use that to switch to production mode.
 ON_VERCEL = bool(os.environ.get("VERCEL"))
 
