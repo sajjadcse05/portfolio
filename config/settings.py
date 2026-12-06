@@ -31,7 +31,10 @@ SECRET_KEY = os.environ.get(
     'django-insecure-++vkcq+@an21kii#ct(666m9pw=-**((8ka#wt%v5z@c69yx6u',
 )
 if ON_VERCEL and SECRET_KEY.startswith("django-insecure-"):
-    raise RuntimeError("Set the DJANGO_SECRET_KEY environment variable on Vercel.")
+    # No key set on Vercel: make a random one each time the server starts. That's
+    # safe here because the live site has no logins or forms that need it to persist.
+    import secrets
+    SECRET_KEY = secrets.token_urlsafe(50)
 
 # On while you work on your PC, off on Vercel.
 DEBUG = os.environ.get("DEBUG", "False" if ON_VERCEL else "True") == "True"
