@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "portfolio", "runtimeExecutable": "python", "runtimeArgs": ["E:/protfolio/manage.py", "runserver", "8000"], "cwd": "E:/protfolio", "port": 8000 }
+  ]
+}

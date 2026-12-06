@@ -1,0 +1,259 @@
+{% extends "portfolio/base.html" %}
+{% block content %}
+
+{# ───────────── HERO ───────────── #}
+<section class="hero" id="home">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      {% if profile.open_to_work %}<span class="pill pill-live"><span class="dot"></span>Open to work</span>{% endif %}
+      <h1>{{ profile.name }}</h1>
+      <p class="hero-title">{{ profile.title }}</p>
+      <p class="hero-intro">{{ profile.intro }}</p>
+      {% if profile.location %}<p class="hero-loc">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        {{ profile.location }}</p>{% endif %}
+      <div class="btn-row">
+        <a href="#projects" class="btn">View my work</a>
+        {% if profile.cv %}<a href="{{ profile.cv.url }}" class="btn btn-outline" download>Download CV</a>
+        {% else %}<a href="#contact" class="btn btn-outline">Contact me</a>{% endif %}
+      </div>
+      <div class="socials">
+        {% if profile.github %}<a href="{{ profile.github }}" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>{% endif %}
+        {% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>{% endif %}
+        {% if profile.email %}<a href="mailto:{{ profile.email }}" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>{% endif %}
+      </div>
+    </div>
+
+    {% if profile.photo_cutout %}
+    <div class="cutout">
+      <div class="cutout-glow" aria-hidden="true"></div>
+      <div class="cutout-circle" aria-hidden="true"></div>
+      <div class="cutout-mask">
+        <img src="{{ profile.photo_cutout.url }}" alt="Photo of {{ profile.name }}" width="787" height="759" fetchpriority="high">
+      </div>
+      <span class="float-chip chip-top"><b>{{ project_count }}+</b> projects built</span>
+      <span class="float-chip chip-bottom"><span class="dot"></span>{{ publications|length }} research papers</span>
+    </div>
+    {% elif profile.photo %}
+    <div class="portrait">
+      <div class="portrait-ring" aria-hidden="true"></div>
+      <img src="{{ profile.photo.url }}" alt="Photo of {{ profile.name }}" width="815" height="791" fetchpriority="high">
+      <span class="float-chip chip-top"><b>{{ project_count }}+</b> projects built</span>
+      <span class="float-chip chip-bottom"><span class="dot"></span>{{ publications|length }} research papers</span>
+    </div>
+    {% else %}
+    {% include "portfolio/_code_card.html" %}
+    {% endif %}
+  </div>
+
+  <div class="container">
+    <div class="stats">
+      <div><strong>{{ project_count }}</strong><span>Projects</span></div>
+      <div><strong>{{ publications|length }}</strong><span>Research papers</span></div>
+      <div><strong>{{ skills|length }}</strong><span>Technologies</span></div>
+      <div><strong>{{ certifications|length|default:"—" }}</strong><span>Certifications</span></div>
+    </div>
+  </div>
+</section>
+
+{# ───────────── PROJECTS ───────────── #}
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">01 · Projects</span>
+      <h2>Things I've built</h2>
+      <p class="muted">A few projects I'm proud of. Click any one for details.</p>
+    </div>
+
+    <div class="feature-list">
+      {% for project in featured %}
+      <article class="feature reveal">
+        <a class="shot" href="{% url 'project_detail' project.slug %}">
+          {% if project.image %}
+          <div class="mock mock-real">
+            <div class="mock-bar"><span></span><span></span><span></span><i>{% if project.live_url %}{{ project.live_url|cut:"https://"|cut:"http://"|cut:"/" }}{% else %}{{ project.slug }}.app{% endif %}</i>{% if project.live_url %}<em class="live-dot">Live</em>{% endif %}</div>
+            <div class="mock-img"><img src="{{ project.image.url }}" alt="Screenshot of {{ project.title }}" loading="lazy"></div>
+          </div>
+          {% else %}
+          <div class="mock">
+            <div class="mock-bar"><span></span><span></span><span></span><i>{{ project.slug }}.app</i></div>
+            <div class="mock-body"><b>{{ project.title|slice:":1" }}</b><small>{{ project.category }}</small></div>
+          </div>
+          {% endif %}
+        </a>
+        <div class="feature-text">
+          <span class="badge">{{ project.category }}</span>
+          <h3><a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a></h3>
+          <p>{{ project.summary }}</p>
+          <ul class="tags">{% for t in project.tech_list %}<li>{{ t }}</li>{% endfor %}</ul>
+          <div class="link-row">
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">Live demo &nearr;</a>{% endif %}
+            {% if project.link %}<a href="{{ project.link }}" target="_blank" rel="noopener">Source code &nearr;</a>{% endif %}
+            <a href="{% url 'project_detail' project.slug %}">Details &rarr;</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if other_projects %}
+    <h3 class="sub-head reveal">More projects</h3>
+    <div class="mini-grid">
+      {% for project in other_projects %}
+      <a class="mini neon reveal" href="{% url 'project_detail' project.slug %}">
+        <span class="badge">{{ project.category }}</span>
+        <h4>{{ project.title }}</h4>
+        <p>{{ project.summary }}</p>
+        <ul class="tags">{% for t in project.tech_list|slice:":4" %}<li>{{ t }}</li>{% endfor %}</ul>
+        <span class="neon-more">Learn more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{# ───────────── RESEARCH ───────────── #}
+{% if publications %}
+<section class="section section-alt" id="research">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">02 · Research</span>
+      <h2>Publications</h2>
+      <p class="muted">Peer-reviewed conference papers I've worked on.</p>
+    </div>
+    <div class="pubs">
+      {% for p in publications %}
+      <article class="pub reveal">
+        <div class="pub-meta">
+          <strong>{{ p.venue }}</strong>
+          {% if p.place %}<span>{{ p.place }}</span>{% endif %}
+          {% if p.dates %}<span>{{ p.dates }}</span>{% endif %}
+          <ol class="steps">{% for label, done in p.status_steps %}<li class="{% if done %}done{% endif %}">{{ label }}</li>{% endfor %}</ol>
+          <span class="role {% if p.first_author %}role-first{% endif %}">{% if p.first_author %}First author{% else %}Co-author{% endif %}</span>
+        </div>
+        <div class="pub-body">
+          <h3>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+          <p>{{ p.summary }}</p>
+          {% if p.key_result %}<p class="key"><b>Key result:</b> {{ p.key_result }}</p>{% endif %}
+          <ul class="tags">{% for t in p.tag_list %}<li>{{ t }}</li>{% endfor %}</ul>
+          <p class="authors">{% for a in p.author_list %}<span class="{% if a == profile.name %}me{% endif %}">{{ a }}</span>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ───────────── RESUME ───────────── #}
+<section class="section" id="resume">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">03 · Resume</span>
+      <h2>Education &amp; experience</h2>
+      {% if profile.cv %}<p><a href="{{ profile.cv.url }}" class="btn btn-outline btn-sm" download>Download full CV</a></p>{% endif %}
+    </div>
+
+    <div class="timeline-cols">
+      <div class="reveal">
+        <h3 class="col-title">Education</h3>
+        <ol class="timeline">
+          {% for item in education %}
+          <li><span class="period">{{ item.period }}</span><h4>{{ item.title }}</h4><p class="org">{{ item.organization }}</p>{% if item.description %}<p>{{ item.description }}</p>{% endif %}</li>
+          {% empty %}<li class="empty">Add your education in the admin panel.</li>{% endfor %}
+        </ol>
+      </div>
+      <div class="reveal">
+        <h3 class="col-title">Experience</h3>
+        <ol class="timeline">
+          {% for item in experience %}
+          <li><span class="period">{{ item.period }}</span><h4>{{ item.title }}</h4><p class="org">{{ item.organization }}</p>{% if item.description %}<p>{{ item.description }}</p>{% endif %}</li>
+          {% empty %}<li class="empty">Add your work experience in the admin panel.</li>{% endfor %}
+        </ol>
+      </div>
+    </div>
+
+    {% if certifications %}
+    <h3 class="sub-head reveal">Certifications</h3>
+    <div class="cert-grid">
+      {% for c in certifications %}
+      <div class="cert neon reveal">
+        <div class="cert-top">{% if c.date %}<span>{{ c.date }}</span>{% endif %}{% if c.duration %}<span>{{ c.duration }}</span>{% endif %}</div>
+        <h4>{% if c.link %}<a href="{{ c.link }}" target="_blank" rel="noopener">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</h4>
+        <p class="org">{{ c.issuer }}</p>
+        {% if c.description %}<p>{{ c.description }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <h3 class="sub-head reveal">Tools I work with</h3>
+    <ul class="chips reveal">{% for s in skills %}<li>{{ s.name }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+{# ───────────── ABOUT ───────────── #}
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">04 · About</span>
+      <h2>A bit about me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        {{ profile.about|linebreaks }}
+        {% if profile.photo %}{% include "portfolio/_code_card.html" %}{% endif %}
+      </div>
+      <div class="services">
+        {% for s in services %}
+        <div class="service neon reveal"><span class="service-num">{{ forloop.counter|stringformat:"02d" }}</span><h4>{{ s.title }}</h4><p>{{ s.description }}</p></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ───────────── CONTACT ───────────── #}
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="kicker">05 · Contact</span>
+      <h2>Let's build something together</h2>
+      <p class="muted">Have a project, a job offer or just want to say hi? Send me a message and I'll get back to you.</p>
+      <ul class="contact-list">
+        {% if profile.email %}<li><span>Email</span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+        {% if profile.linkedin %}<li><span>LinkedIn</span><a href="{{ profile.linkedin }}" target="_blank" rel="noopener">{{ profile.linkedin|cut:"https://www." }}</a></li>{% endif %}
+        {% if profile.github %}<li><span>GitHub</span><a href="{{ profile.github }}" target="_blank" rel="noopener">{{ profile.github|cut:"https://" }}</a></li>{% endif %}
+        {% if profile.location %}<li><span>Location</span>{{ profile.location }}</li>{% endif %}
+      </ul>
+    </div>
+    {% if CONTACT_FORM_ENABLED %}
+    <form method="post" action="{% url 'contact' %}" class="form reveal" novalidate>
+      {% csrf_token %}
+      {% for message in messages %}<div class="alert">{{ message }}</div>{% endfor %}
+      {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-block">Send message</button>
+    </form>
+    {% else %}
+    <div class="form contact-direct reveal">
+      <h3>Message me directly</h3>
+      <p class="muted">The quickest way to reach me is a message on LinkedIn. I usually reply within a day.</p>
+      {% if profile.linkedin %}<a class="btn btn-block" href="{{ profile.linkedin }}" target="_blank" rel="noopener">Message me on LinkedIn</a>{% endif %}
+      {% if profile.email %}<a class="btn btn-outline btn-block" href="mailto:{{ profile.email }}">Send an email</a>{% endif %}
+      {% if profile.github %}<a class="btn btn-outline btn-block" href="{{ profile.github }}" target="_blank" rel="noopener">See my GitHub</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

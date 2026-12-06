@@ -1,0 +1,15 @@
+{
+  "regions": ["sin1"],
+  "builds": [
+    {
+      "src": "config/wsgi.py",
+      "use": "@vercel/python",
+      "config": {
+        "excludeFiles": "{.venv/**,staticfiles/**,db.sqlite3,**/__pycache__/**,**/*.pyc,.claude/**}"
+      }
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "config/wsgi.py" }
+  ]
+}

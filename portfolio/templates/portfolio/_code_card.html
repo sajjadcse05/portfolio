@@ -1,0 +1,16 @@
+    <div class="code-card" aria-hidden="true">
+      <div class="code-bar"><span></span><span></span><span></span><em>developer.py</em></div>
+<pre><code><span class="k">from</span> django.db <span class="k">import</span> models
+
+
+<span class="k">class</span> <span class="c">Developer</span>(models.Model):
+    name = <span class="s">"{{ profile.name }}"</span>
+    role = <span class="s">"Django Web Developer"</span>
+    stack = [{% for s in skills|slice:":4" %}<span class="s">"{{ s.name }}"</span>{% if not forloop.last %}, {% endif %}{% endfor %}]
+    projects = <span class="n">{{ project_count }}</span>
+    papers = <span class="n">{{ publications|length }}</span>
+    open_to_work = <span class="k">{{ profile.open_to_work }}</span>
+
+    <span class="k">def</span> <span class="f">build</span>(self, idea):
+        <span class="k">return</span> <span class="s">"fast, clean websites"</span></code></pre>
+    </div>

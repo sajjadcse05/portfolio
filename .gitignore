@@ -1,0 +1,10 @@
+# Your local database has your admin login; the site uses site.sqlite3 instead.
+db.sqlite3
+__pycache__/
+*.pyc
+.venv/
+venv/
+staticfiles/
+.env
+.vercel
+.claude/settings.local.json
