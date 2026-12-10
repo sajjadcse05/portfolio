@@ -83,6 +83,15 @@ PUBLICATIONS = [
                      "while directional accuracy stayed under 50% for 9 companies."),
          tags="Deep Learning, Time Series, Dhaka Stock Exchange",
          authors="Md Sajjad Hossain, Md Hasibul Islam, Gazi Mubtasim Tousif Nuhan"),
+    dict(title=("Beyond Point Accuracy: Regime-Conditional SHAP and Walk-Forward Validation for Australian "
+                "GDP Growth Forecasting"),
+         venue="ICISET 2026", place="Chittagong, Bangladesh", dates="8–10 Nov 2026", first_author=True,
+         summary=("Compares six forecasting models for Australian GDP growth over 56 walk-forward folds, and uses "
+                  "regime-conditional SHAP to see how each model behaves in calm periods and in crises."),
+         key_result=("No model was significantly better than the others after Holm correction, and tree-model "
+                     "errors rose 9–14× during COVID-19."),
+         tags="Time Series, Explainable AI, Macroeconomics",
+         authors="Md Sajjad Hossain, Sadia Sultana Deya"),
     dict(title="Robust Ransomware Detection Through Cross-Family Evaluation and Behavioral Feature Analysis",
          venue="IEEE CSDE 2026", place="Cox's Bazar, Bangladesh", dates="1–3 Nov 2026",
          summary=("Evaluates seven classifiers on 15,638 Windows samples with cross-family and "
