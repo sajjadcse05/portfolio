@@ -530,3 +530,4 @@ img { max-width: 100%; display: block; }
 .contact-direct { display: flex; flex-direction: column; gap: 12px; }
 .contact-direct h3 { margin: 0; font-family: "Space Grotesk", sans-serif; }
 .contact-direct p { margin: 0 0 6px; }
+.timeline-cols.single { grid-template-columns: minmax(0, 720px); }

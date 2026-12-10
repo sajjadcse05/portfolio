@@ -161,27 +161,27 @@
   <div class="container">
     <div class="section-head reveal">
       <span class="kicker">03 · Resume</span>
-      <h2>Education &amp; experience</h2>
+      <h2>{% if experience %}Education &amp; experience{% else %}Education{% endif %}</h2>
       {% if profile.cv %}<p><a href="{{ profile.cv.url }}" class="btn btn-outline btn-sm" download>Download full CV</a></p>{% endif %}
     </div>
 
-    <div class="timeline-cols">
-      <div class="reveal">
+    <div class="timeline-cols{% if not experience %} single{% endif %}">
+      {% if education %}<div class="reveal">
         <h3 class="col-title">Education</h3>
         <ol class="timeline">
           {% for item in education %}
           <li><span class="period">{{ item.period }}</span><h4>{{ item.title }}</h4><p class="org">{{ item.organization }}</p>{% if item.description %}<p>{{ item.description }}</p>{% endif %}</li>
-          {% empty %}<li class="empty">Add your education in the admin panel.</li>{% endfor %}
+          {% endfor %}
         </ol>
-      </div>
-      <div class="reveal">
+      </div>{% endif %}
+      {% if experience %}<div class="reveal">
         <h3 class="col-title">Experience</h3>
         <ol class="timeline">
           {% for item in experience %}
           <li><span class="period">{{ item.period }}</span><h4>{{ item.title }}</h4><p class="org">{{ item.organization }}</p>{% if item.description %}<p>{{ item.description }}</p>{% endif %}</li>
-          {% empty %}<li class="empty">Add your work experience in the admin panel.</li>{% endfor %}
+          {% endfor %}
         </ol>
-      </div>
+      </div>{% endif %}
     </div>
 
     {% if certifications %}
