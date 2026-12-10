@@ -15,6 +15,9 @@ class Profile(models.Model):
     email = models.EmailField(blank=True)
     github = models.URLField(blank=True)
     linkedin = models.URLField(blank=True)
+    youtube = models.URLField(blank=True)
+    twitter = models.URLField("X (Twitter)", blank=True)
+    facebook = models.URLField(blank=True)
     photo = models.FileField(upload_to="profile/", blank=True, help_text="Your photo (used for the round logo, and in the hero if there's no cut-out)")
     photo_cutout = models.FileField(upload_to="profile/", blank=True,
                                     help_text="Optional PNG of you with the background removed. Shown big in the hero.")

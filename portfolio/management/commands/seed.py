@@ -18,6 +18,10 @@ PROFILE = dict(
            "what I learn as a content creator."),
     github="https://github.com/sajjadcse05",
     linkedin="https://www.linkedin.com/in/mdsajjad05",
+    youtube="https://www.youtube.com/@iamsajjadhossain",
+    twitter="https://x.com/mdsajjad05",
+    facebook="https://www.facebook.com/mdsajjad05",
+    email="sajjadhossaincse05@gmail.com",
 )
 
 # (title, slug, category, summary, description, tech, repo, featured[, live demo URL])
@@ -40,7 +44,8 @@ PROJECTS = [
      "temperature, humidity and wind speed. It also tracks air quality and the UV index, has interactive "
      "location maps, light/dark themes, and a responsive, accessibility-focused design. Data comes from "
      "the OpenWeather API.",
-     "Next.js, React, TypeScript, Tailwind CSS, Recharts, Leaflet", "ClimateX-Weather-MERN", True),
+     "Next.js, React, TypeScript, Tailwind CSS, Recharts, Leaflet", "ClimateX-Weather-MERN", True,
+     "https://climate-x-weather-mern.vercel.app/"),
     ("E-commerce Store (Django)", "ecom-django", "Django",
      "An online shop website built with Django.",
      "An e-commerce website built with Django, with a home app, product images and a SQLite database.",

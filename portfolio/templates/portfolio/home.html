@@ -25,6 +25,12 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>{% endif %}
         {% if profile.email %}<a href="mailto:{{ profile.email }}" aria-label="Email">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>{% endif %}
+        {% if profile.youtube %}<a href="{{ profile.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>{% endif %}
+        {% if profile.twitter %}<a href="{{ profile.twitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3 5.5-6.3zm-1.2 17.4h1.9L7 4.2H5l12 15.5z"/></svg></a>{% endif %}
+        {% if profile.facebook %}<a href="{{ profile.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>{% endif %}
       </div>
     </div>
 
@@ -229,6 +235,9 @@
         {% if profile.email %}<li><span>Email</span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
         {% if profile.linkedin %}<li><span>LinkedIn</span><a href="{{ profile.linkedin }}" target="_blank" rel="noopener">{{ profile.linkedin|cut:"https://www." }}</a></li>{% endif %}
         {% if profile.github %}<li><span>GitHub</span><a href="{{ profile.github }}" target="_blank" rel="noopener">{{ profile.github|cut:"https://" }}</a></li>{% endif %}
+        {% if profile.youtube %}<li><span>YouTube</span><a href="{{ profile.youtube }}" target="_blank" rel="noopener">{{ profile.youtube|cut:"https://www." }}</a></li>{% endif %}
+        {% if profile.twitter %}<li><span>X</span><a href="{{ profile.twitter }}" target="_blank" rel="noopener">{{ profile.twitter|cut:"https://" }}</a></li>{% endif %}
+        {% if profile.facebook %}<li><span>Facebook</span><a href="{{ profile.facebook }}" target="_blank" rel="noopener">{{ profile.facebook|cut:"https://www." }}</a></li>{% endif %}
         {% if profile.location %}<li><span>Location</span>{{ profile.location }}</li>{% endif %}
       </ul>
     </div>
