@@ -531,3 +531,6 @@ img { max-width: 100%; display: block; }
 .contact-direct h3 { margin: 0; font-family: "Space Grotesk", sans-serif; }
 .contact-direct p { margin: 0 0 6px; }
 .timeline-cols.single { grid-template-columns: minmax(0, 720px); }
+/* footer: let the links wrap on phones */
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.footer-inner { flex-wrap: wrap; row-gap: 10px; }
